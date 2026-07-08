@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pino'z Pizza | The Giant Pizza Slices</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d61a21', // La Pino'z Red
+                        secondary: '#00843d', // La Pino'z Green
+                        accent: '#f3c300', // Yellow
+                        dark: '#1c1c1c',
+                        light: '#ffffff',
+                        'lapinoz-gray': '#f8f9fa'
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-ring': 'pulse-ring 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-ring': {
+                            '0%': { transform: 'scale(0.8)', boxShadow: '0 0 0 0 rgba(214, 26, 33, 0.7)' },
+                            '70%': { transform: 'scale(1)', boxShadow: '0 0 0 10px rgba(214, 26, 33, 0)' },
+                            '100%': { transform: 'scale(0.8)', boxShadow: '0 0 0 0 rgba(214, 26, 33, 0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #d61a21; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b0151b; }
+
+        /* Veg/Non-Veg Markers */
+        .veg-marker { border: 1px solid #00843d; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 2px; }
+        .veg-marker::after { content: ''; display: block; width: 8px; height: 8px; background-color: #00843d; border-radius: 50%; }
+        
+        .non-veg-marker { border: 1px solid #d61a21; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; padding: 2px; }
+        .non-veg-marker::after { content: ''; display: block; width: 8px; height: 8px; background-color: #d61a21; clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+    </style>
+</head>
+
+<body class="bg-lapinoz-gray text-dark font-body antialiased">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-white shadow-md">
+        <a href="#" class="flex items-center gap-2">
+            <img src="images.jfif" alt="La Pino'z Logo" class="h-16 object-contain">
+        </a>
+        
+        <!-- Desktop Menu -->
+        <ul class="hidden md:flex space-x-8 text-dark font-semibold items-center">
+            <li><a href="#home" class="hover:text-primary transition-colors">Home</a></li>
+            <li><a href="#menu" class="hover:text-primary transition-colors">Menu</a></li>
+            <li><a href="#offers" class="hover:text-primary transition-colors">Offers</a></li>
+            <li><a href="#locations" class="hover:text-primary transition-colors">Stores</a></li>
+            <li>
+                <a href="#menu" class="bg-primary hover:bg-red-700 text-white px-6 py-2 rounded-full font-bold transition-colors shadow-sm flex items-center gap-2">
+                    Order Online <i class="fa-solid fa-motorcycle"></i>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-primary text-2xl focus:outline-none z-50">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-40 hidden flex-col justify-center items-center text-center">
+        <ul class="space-y-6 text-dark text-2xl font-heading font-bold">
+            <li><a href="#home" class="mobile-link hover:text-primary transition-colors">Home</a></li>
+            <li><a href="#menu" class="mobile-link hover:text-primary transition-colors">Menu</a></li>
+            <li><a href="#offers" class="mobile-link hover:text-primary transition-colors">Offers</a></li>
+            <li><a href="#locations" class="mobile-link hover:text-primary transition-colors">Stores</a></li>
+            <li><a href="#menu" class="mobile-link bg-primary text-white px-8 py-3 rounded-full mt-4 inline-block">Order Online</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center pt-20 bg-gradient-to-br from-lapinoz-gray to-white overflow-hidden">
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 w-64 h-64 bg-secondary/10 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl -z-10"></div>
+
+        <div class="relative z-10 container mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-8 items-center py-12">
+            <!-- Hero Text -->
+            <div class="fade-in">
+                <div class="inline-flex items-center gap-2 bg-green-100 text-secondary px-4 py-1.5 rounded-full font-bold text-sm mb-6 border border-green-200">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+                    </span>
+                    BOGO WEDNESDAYS & FRIDAYS
+                </div>
+                <h1 class="text-5xl md:text-7xl font-heading font-black leading-tight mb-6 text-dark">
+                    The <span class="text-primary">Giant</span><br>
+                    Pizza Slices.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">
+                    Craving something huge? Bite into India's favorite Monster Pizzas. Delicious crusts, loaded toppings, and flavors that pack a punch.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#menu" class="bg-primary hover:bg-red-700 text-white px-8 py-3.5 rounded-full font-bold text-lg transition-transform hover:scale-105 shadow-lg flex items-center gap-2">
+                        Order Now
+                    </a>
+                    <a href="#menu" class="bg-white border-2 border-gray-200 text-dark hover:border-primary hover:text-primary px-8 py-3.5 rounded-full font-bold text-lg transition-colors shadow-sm">
+                        View Menu
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="hidden md:flex justify-center relative fade-in">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Delicious La Pino'z Pizza" class="w-full max-w-lg object-contain drop-shadow-2xl z-10 animate-float rounded-full border-8 border-white">
+                
+                <!-- Floating Badge -->
+                <div class="absolute bottom-4 left-4 bg-white p-4 rounded-2xl shadow-xl z-20 flex items-center gap-3 animate-pulse-ring">
+                    <div class="bg-accent text-dark w-12 h-12 rounded-full flex items-center justify-center font-black text-xl">4.8</div>
+                    <div>
+                        <div class="flex text-accent text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-xs font-bold text-gray-500 uppercase">Top Rated</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl md:text-5xl font-heading font-black text-dark mb-4">Recommended For You</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">Explore our bestsellers, giant slices, and exotic combinations made with 100% real mozzarella cheese.</p>
+            </div>
+
+            <!-- Categories -->
+            <div class="flex overflow-x-auto pb-4 justify-start md:justify-center gap-3 mb-12 fade-in hide-scrollbar">
+                <button class="px-6 py-2 rounded-full bg-primary text-white font-bold whitespace-nowrap">All</button>
+                <button class="px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold whitespace-nowrap transition-colors">Bestsellers</button>
+                <button class="px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold whitespace-nowrap transition-colors">Giant Slices</button>
+                <button class="px-6 py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold whitespace-nowrap transition-colors">Non-Veg</button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Item 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group fade-in flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Burn To Hell Pizza" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-white p-1 rounded shadow-sm">
+                            <div class="veg-marker"></div>
+                        </div>
+                        <div class="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                            <i class="fa-solid fa-fire mr-1"></i> SPICY
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg text-dark mb-1">Burn To Hell</h3>
+                        <p class="text-gray-500 text-xs mb-4 line-clamp-2">A fiery combination of hot & garlic dip, jalapeños, mushrooms, olives and capsicum.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-dark font-bold text-lg">₹275</span>
+                            <button class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-1.5 rounded font-bold text-sm transition-colors uppercase">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group fade-in flex flex-col" style="transition-delay: 100ms;">
+                    <div class="relative h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cheezy-7 Pizza" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-white p-1 rounded shadow-sm">
+                            <div class="veg-marker"></div>
+                        </div>
+                        <div class="absolute top-3 right-3 bg-accent text-dark text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                            BESTSELLER
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg text-dark mb-1">Cheezy-7</h3>
+                        <p class="text-gray-500 text-xs mb-4 line-clamp-2">An exotic combination of white mozzarella, cream cheese, cheddar, monterey jack, creamy ricotta.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-dark font-bold text-lg">₹295</span>
+                            <button class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-1.5 rounded font-bold text-sm transition-colors uppercase">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group fade-in flex flex-col" style="transition-delay: 200ms;">
+                    <div class="relative h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chicken Tikka" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-white p-1 rounded shadow-sm">
+                            <div class="non-veg-marker"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg text-dark mb-1">Chicken Tikka Lababdar</h3>
+                        <p class="text-gray-500 text-xs mb-4 line-clamp-2">Chicken tikka, red onion, capsicum, coriander & lababdar sauce.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-dark font-bold text-lg">₹325</span>
+                            <button class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-1.5 rounded font-bold text-sm transition-colors uppercase">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group fade-in flex flex-col" style="transition-delay: 300ms;">
+                    <div class="relative h-48 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Farm Villa Slice" class="max-h-full object-contain transform group-hover:scale-110 transition-transform duration-500 drop-shadow-lg">
+                        <div class="absolute top-3 left-3 bg-white p-1 rounded shadow-sm">
+                            <div class="veg-marker"></div>
+                        </div>
+                        <div class="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded shadow-sm">
+                            GIANT SLICE
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h3 class="font-heading font-bold text-lg text-dark mb-1">Farm Villa (Giant Slice)</h3>
+                        <p class="text-gray-500 text-xs mb-4 line-clamp-2">Our signature personal slice loaded with farm fresh veggies and real mozzarella.</p>
+                        <div class="mt-auto flex justify-between items-center">
+                            <span class="text-dark font-bold text-lg">₹120</span>
+                            <button class="bg-primary/10 text-primary hover:bg-primary hover:text-white px-4 py-1.5 rounded font-bold text-sm transition-colors uppercase">Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 fade-in">
+                <button class="border-2 border-dark text-dark hover:bg-dark hover:text-white px-8 py-3 rounded-full font-bold transition-colors">
+                    Explore Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section id="offers" class="py-16 bg-primary text-white relative overflow-hidden">
+        <!-- SVG Pattern Background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22%23ffffff%22 fill-opacity=%221%22 fill-rule=%22evenodd%22%3E%3Ccircle cx=%223%22 cy=%223%22 r=%223%22/%3E%3Ccircle cx=%2213%22 cy=%2213%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10 fade-in flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-heading font-black mb-2 text-accent drop-shadow">BOGO OFFER</h2>
+                <p class="text-xl md:text-2xl font-semibold mb-0 text-white">Buy 1 Get 1 FREE on Medium & Large Pizzas.</p>
+                <p class="text-sm mt-2 opacity-80">*Valid every Wednesday & Friday.</p>
+            </div>
+            <button class="bg-white text-primary px-8 py-4 rounded-full font-black text-lg hover:bg-gray-100 transition-colors shadow-xl btn-pulse whitespace-nowrap uppercase">
+                Claim Offer Now
+            </button>
+        </div>
+    </section>
+
+    <!-- App & Locations Section -->
+    <section id="locations" class="py-24 bg-lapinoz-gray">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-200 flex flex-col lg:flex-row">
+                
+                <!-- Info Side -->
+                <div class="lg:w-1/2 p-10 md:p-16 bg-secondary text-white relative flex flex-col justify-center">
+                    <div class="relative z-10">
+                        <h2 class="text-3xl md:text-4xl font-heading font-black mb-4">Over 600+ Outlets<br>Across India.</h2>
+                        <p class="text-green-100 mb-8 text-lg">Craving a monster slice? We are probably just around the corner. Find your nearest La Pino'z and get hot pizza delivered fast.</p>
+                        
+                        <div class="flex gap-4">
+                            <input type="text" placeholder="Enter your location..." class="px-4 py-3 rounded-lg w-full text-dark focus:outline-none focus:ring-2 focus:ring-accent">
+                            <button class="bg-accent text-dark font-bold px-6 py-3 rounded-lg hover:bg-yellow-400 transition-colors whitespace-nowrap">
+                                Locate Me
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Download Side -->
+                <div class="lg:w-1/2 p-10 md:p-16 flex flex-col justify-center items-center text-center bg-white fade-in">
+                    <img src="images.jfif" alt="La Pino'z App" class="h-24 w-24 object-contain mb-6">
+                    <h3 class="text-2xl font-heading font-bold mb-3 text-dark">Get The La Pino'z App</h3>
+                    <p class="text-gray-500 mb-8 max-w-sm">Order online effortlessly, track your delivery, and access exclusive app-only BOGO offers.</p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+                        <button class="bg-dark hover:bg-gray-800 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-colors w-full sm:w-auto">
+                            <i class="fa-brands fa-google-play text-2xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] uppercase tracking-wider leading-none text-gray-300">Get it on</div>
+                                <div class="text-sm font-bold leading-none mt-1">Google Play</div>
+                            </div>
+                        </button>
+                        <button class="bg-dark hover:bg-gray-800 text-white px-6 py-3 rounded-xl flex items-center justify-center gap-3 transition-colors w-full sm:w-auto">
+                            <i class="fa-brands fa-apple text-3xl"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] uppercase tracking-wider leading-none text-gray-300">Download on the</div>
+                                <div class="text-sm font-bold leading-none mt-1">App Store</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8 border-t-4 border-primary">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="bg-white p-2 rounded-lg inline-block mb-6">
+                        <img src="images.jfif" alt="La Pino'z Logo" class="h-12 object-contain">
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">India's fastest growing pizza brand known for its Giant Slices and delicious BOGO offers.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-lg font-heading font-bold mb-6 text-white">Explore</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-primary transition-colors">Our Menu</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Offers</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Store Locator</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-lg font-heading font-bold mb-6 text-white">Support</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-primary transition-colors">Franchise Enquiry</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Feedback</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="text-lg font-heading font-bold mb-6 text-white">Legal</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs gap-4">
+                <p>&copy; 2026 La Pino'z Pizza. All rights reserved.</p>
+                <p>Designed with ❤️ for Pizza Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navbar Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'py-2');
+                navbar.classList.remove('py-4', 'shadow-md');
+            } else {
+                navbar.classList.remove('shadow-lg', 'py-2');
+                navbar.classList.add('py-4', 'shadow-md');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-times"></i>';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                document.body.style.overflow = 'auto'; // Enable scrolling
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
+
+        // --- Intersection Observer for Fade-in Animations ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
